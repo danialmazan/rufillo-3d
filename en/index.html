@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c1c20" />
+    <meta name="description" content="Rotate Rufillo in 3D, spread his wings and explore nine features of a budgerigar, from crown to claws.">
+<link rel="canonical" href="https://danielalmazan.com/rufillo-3d/en/">
+<link rel="alternate" hreflang="es" href="https://danielalmazan.com/rufillo-3d/">
+<link rel="alternate" hreflang="en" href="https://danielalmazan.com/rufillo-3d/en/">
+<link rel="alternate" hreflang="x-default" href="https://danielalmazan.com/rufillo-3d/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rufillo · Budgerigar anatomy">
+<meta property="og:description" content="Rotate Rufillo in 3D, spread his wings and explore nine features of a budgerigar, from crown to claws.">
+<meta property="og:url" content="https://danielalmazan.com/rufillo-3d/en/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:image" content="https://danielalmazan.com/rufillo-3d/rufillo-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Rufillo, a pearl-grey budgerigar with blue cheek patches">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://danielalmazan.com/rufillo-3d/rufillo-en.jpg">
+<meta name="twitter:image:alt" content="Rufillo, a pearl-grey budgerigar with blue cheek patches">
+    <link rel="icon" href="/rufillo-3d/feather.svg" />
+    <title>Rufillo · Budgerigar anatomy</title>
+    <script type="module" crossorigin src="/rufillo-3d/assets/index-C2rV2BPe.js"></script>
+    <link rel="stylesheet" crossorigin href="/rufillo-3d/assets/index-Oza9JO86.css">
+  </head>
+  <body>
+    <main>
+      <div id="light"></div>
+      <div id="grain"></div>
+      <div id="stage">
+        <canvas tabindex="0" aria-label="Rufillo"></canvas>
+        <svg id="leaders" aria-hidden="true"></svg>
+        <div id="labels"></div>
+        <div id="feature-name" aria-hidden="true" hidden></div>
+      </div>
+      <div id="loading" role="status">
+        <img alt="" src="/rufillo-3d/feather.svg" width="38" height="42" /><span>Rufillo</span
+        ><progress max="1"></progress>
+      </div>
+      <header>
+        <h1>Rufillo<img class="logo" alt="" src="/rufillo-3d/feather.svg" width="31" height="35" /></h1>
+        <i lang="la">Melopsittacus undulatus</i>
+      </header>
+      <nav id="preferences">
+        <button role="switch" aria-checked="true" id="toggle">
+          <div class="switch"></div>
+          <span data-text="labels"></span>
+        </button>
+        <div class="rule"></div>
+        <div id="lang">
+          <button lang="es" aria-label="Español">ES</button><span>/</span
+          ><button lang="en" aria-label="English">EN</button>
+        </div>
+        <button id="help" data-title="help" data-icon="help"></button>
+      </nav>
+      <section id="annotations">
+        <button id="index" aria-expanded="false" aria-controls="parts" data-icon="list">
+          <span data-text="list"></span>
+        </button>
+        <ol id="parts" hidden></ol>
+      </section>
+      <article id="detail" hidden>
+        <div class="row">
+          <button id="return" data-icon="back"><span data-text="all"></span></button
+          ><button id="close" data-title="close" data-icon="close"></button>
+        </div>
+        <div aria-live="polite">
+          <h2></h2>
+          <p></p>
+          <button id="perch" hidden data-icon="branch"><span></span></button>
+        </div>
+        <div class="row">
+          <span id="counter"></span>
+          <div class="step">
+            <button id="prev" data-title="prev" data-icon="left"></button
+            ><button id="next" data-title="next" data-icon="right"></button>
+          </div>
+        </div>
+      </article>
+      <aside id="tools">
+        <div class="pair">
+          <button id="plus" data-title="zoomIn" data-icon="plus"></button>
+          <button id="minus" data-title="zoomOut" data-icon="minus"></button>
+        </div>
+        <button id="reset" data-title="reset" data-icon="reset"></button>
+        <button id="full" data-title="full" data-icon="full"></button>
+      </aside>
+      <footer>
+        <div id="hint"><span data-icon="orbit"></span><span data-text="hint"></span></div>
+        <div id="dock">
+          <section>
+            <h3 id="wing-title" data-text="wings"></h3>
+            <div class="options" id="wings" role="group" aria-labelledby="wing-title">
+              <button data-title="fold" aria-pressed="true" data-icon="fold"></button>
+              <button data-title="half" aria-pressed="false" data-icon="half"></button>
+              <button data-title="open" aria-pressed="false" data-icon="open"></button>
+            </div>
+          </section>
+          <div class="rule"></div>
+          <section>
+            <h3 id="color-title" data-text="plumage"></h3>
+            <div class="options" id="colors" role="group" aria-labelledby="color-title">
+              <button data-title="original" aria-pressed="true"></button>
+              <button data-title="green" aria-pressed="false"></button>
+              <button data-title="blue" aria-pressed="false"></button>
+            </div>
+          </section>
+        </div>
+        <div id="credits">
+          <a href="https://danielalmazan.com/" aria-label="Daniel Almazán · danielalmazan.com">
+            <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+              <path fill="currentColor" d="M6 6h9v20H6zM17 6a9 9 0 0 1 9 9h-9z" />
+              <path fill="currentColor" fill-opacity=".42" d="M17 17h9a9 9 0 0 1-9 9z" /></svg
+            >danielalmazan.com
+          </a>
+          <button id="sources" data-text="sources" aria-haspopup="dialog"></button>
+          <a href="https://ko-fi.com/danialmazan" target="_blank" rel="noopener noreferrer">Ko-fi ↗</a>
+        </div>
+      </footer>
+      <div id="message" aria-live="polite"></div>
+      <dialog aria-labelledby="guide-title">
+        <button id="dismiss" data-icon="close" data-title="close"></button>
+        <h2 id="guide-title" data-text="help"></h2>
+        <p data-text="intro"></p>
+        <p data-text="guidance"></p>
+        <p data-text="keys"></p>
+      </dialog>
+      <dialog id="references" aria-labelledby="sources-title">
+        <button id="done" data-icon="close" data-title="close"></button>
+        <h2 id="sources-title" data-text="sources"></h2>
+        <p data-text="model"></p>
+        <ul>
+          <li>
+            <a
+              href="https://australian.museum/learn/animals/birds/budgerigar/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Australian Museum</a
+            >
+            · <span data-text="plumes"></span>
+          </li>
+          <li>
+            <a
+              href="https://vcahospitals.com/know-your-pet/budgies---general"
+              target="_blank"
+              rel="noopener noreferrer"
+              >VCA</a
+            >
+            · <span data-text="young"></span>
+          </li>
+          <li>
+            <a
+              href="https://academy.allaboutbirds.org/feathers-article/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Cornell Bird Academy</a
+            >
+            · <span data-text="flight"></span>
+          </li>
+          <li>
+            <a
+              href="https://racinezoo.org/sites/default/files/Draft%20Budgerigar%20.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Racine Zoo</a
+            >
+            · <span data-text="toes"></span>
+          </li>
+        </ul>
+        <a href="https://github.com/danialmazan/rufillo-3d">GitHub ↗</a>
+      </dialog>
+    </main>
+    <!-- Cloudflare Web Analytics -->
+    <script id="cf-analytics-loader">
+      (() => {
+        if (location.hostname !== 'danielalmazan.com') return;
+        try {
+          if (localStorage.getItem('exclude_cf_analytics') === '1') return;
+        } catch {
+          /* Storage unavailable: retain normal analytics. */
+        }
+        if (document.querySelector('script[src^="https://static.cloudflareinsights.com/beacon.min.js"]'))
+          return;
+        const beacon = document.createElement('script');
+        beacon.type = 'module';
+        beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        beacon.setAttribute('data-cf-beacon', '{"token": "7e557ad432574707b8ba15bdd75c688e"}');
+        document.body.appendChild(beacon);
+      })();
+    </script>
+    <!-- End Cloudflare Web Analytics -->
+  </body>
+</html>
