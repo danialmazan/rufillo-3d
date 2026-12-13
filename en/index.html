@@ -25,8 +25,8 @@
 <meta name="twitter:image:alt" content="Rufillo, a pearl-grey budgerigar with blue cheek patches">
     <link rel="icon" href="/rufillo-3d/feather.svg" />
     <title>Rufillo · Budgerigar anatomy</title>
-    <script type="module" crossorigin src="/rufillo-3d/assets/index-jzqyciOa.js"></script>
-    <link rel="stylesheet" crossorigin href="/rufillo-3d/assets/index-z0Lpn0Kb.css">
+    <script type="module" crossorigin src="/rufillo-3d/assets/index-CS1miKsU.js"></script>
+    <link rel="stylesheet" crossorigin href="/rufillo-3d/assets/index-CoWfdxXw.css">
   </head>
   <body>
     <main>
@@ -56,7 +56,7 @@
           <button lang="es" aria-label="Español">ES</button><span>/</span
           ><button lang="en" aria-label="English">EN</button>
         </div>
-        <button id="help" data-title="help" data-icon="help"></button>
+        <button aria-haspopup="dialog" id="help" data-title="help" data-icon="help"></button>
       </nav>
       <section id="annotations">
         <button id="index" aria-expanded="false" aria-controls="parts" data-icon="list">
@@ -82,7 +82,9 @@
           </div>
         </div>
       </article>
+      <audio id="call" preload="none" src="/rufillo-3d/sunny.wav"></audio>
       <aside id="tools">
+        <button id="listen" data-title="listen" data-icon="sound"></button>
         <div class="pair">
           <button id="plus" data-title="zoomIn" data-icon="plus"></button>
           <button id="minus" data-title="zoomOut" data-icon="minus"></button>
@@ -91,7 +93,6 @@
         <button id="full" data-title="full" data-icon="full"></button>
       </aside>
       <footer>
-        <div id="hint"><span data-icon="orbit"></span><span data-text="hint"></span></div>
         <div id="dock">
           <section>
             <h3 id="wing-title" data-text="wings"></h3>
@@ -110,14 +111,6 @@
               <button data-title="blue" aria-pressed="false"></button>
             </div>
           </section>
-          <div class="rule"></div>
-          <section>
-            <h3 data-text="sound"></h3>
-            <div class="options">
-              <button id="listen" data-title="listen" data-icon="sound"></button>
-              <audio id="call" preload="none" src="/rufillo-3d/budgerigar.mp3"></audio>
-            </div>
-          </section>
         </div>
         <div id="credits">
           <a href="https://danielalmazan.com/" aria-label="Daniel Almazán · danielalmazan.com">
@@ -126,7 +119,6 @@
               <path fill="currentColor" fill-opacity=".42" d="M17 17h9a9 9 0 0 1-9 9z" /></svg
             >danielalmazan.com
           </a>
-          <button id="sources" data-text="sources" aria-haspopup="dialog"></button>
           <a href="https://ko-fi.com/danialmazan" target="_blank" rel="noopener noreferrer"
             ><svg
               class="dsf-cup"
@@ -157,67 +149,73 @@
       <div id="message" aria-live="polite"></div>
       <dialog aria-labelledby="guide-title">
         <button id="dismiss" data-icon="close" data-title="close"></button>
-        <h2 id="guide-title" data-text="help"></h2>
-        <p data-text="intro"></p>
-        <p data-text="guidance"></p>
-        <p data-text="keys"></p>
-      </dialog>
-      <dialog id="references" aria-labelledby="sources-title">
-        <button id="done" data-icon="close" data-title="close"></button>
-        <h2 id="sources-title" data-text="sources"></h2>
-        <p data-text="model"></p>
-        <ul>
-          <li>
-            <a
-              href="https://australian.museum/learn/animals/birds/budgerigar/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Australian Museum</a
-            >
-            · <span data-text="plumes"></span>
-          </li>
-          <li>
-            <a
-              href="https://vcahospitals.com/know-your-pet/budgies---general"
-              target="_blank"
-              rel="noopener noreferrer"
-              >VCA</a
-            >
-            · <span data-text="young"></span>
-          </li>
-          <li>
-            <a
-              href="https://academy.allaboutbirds.org/feathers-article/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Cornell Bird Academy</a
-            >
-            · <span data-text="flight"></span>
-          </li>
-          <li>
-            <a
-              href="https://animals.sandiegozoo.org/animal-glossary/zygodactyl"
-              target="_blank"
-              rel="noopener noreferrer"
-              >San Diego Zoo</a
-            >
-            · <span data-text="toes"></span>
-          </li>
-          <li>
-            <span data-text="recording"></span> ·
-            <a href="https://xeno-canto.org/707108" target="_blank" rel="noopener noreferrer"
-              >Sonothèque ADVL (XC707108)</a
-            >
-            ·
-            <a
-              href="https://creativecommons.org/publicdomain/zero/1.0/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >CC0</a
-            >
-          </li>
-        </ul>
-        <a href="https://github.com/danialmazan/rufillo-3d">GitHub ↗</a>
+        <div class="guide-scroll">
+          <section aria-labelledby="guide-title">
+            <h2 id="guide-title" data-text="help"></h2>
+            <p data-text="intro"></p>
+            <p data-text="guidance"></p>
+            <p data-text="keys"></p>
+          </section>
+          <section id="references" aria-labelledby="sources-title">
+            <h2 id="sources-title" data-text="sources"></h2>
+            <p data-text="model"></p>
+            <ul>
+              <li>
+                <a
+                  href="https://australian.museum/learn/animals/birds/budgerigar/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Australian Museum</a
+                >
+                · <span data-text="plumes"></span>
+              </li>
+              <li>
+                <a
+                  href="https://vcahospitals.com/know-your-pet/budgies---general"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >VCA</a
+                >
+                · <span data-text="young"></span>
+              </li>
+              <li>
+                <a
+                  href="https://academy.allaboutbirds.org/feathers-article/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Cornell Bird Academy</a
+                >
+                · <span data-text="flight"></span>
+              </li>
+              <li>
+                <a
+                  href="https://animals.sandiegozoo.org/animal-glossary/zygodactyl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >San Diego Zoo</a
+                >
+                · <span data-text="toes"></span>
+              </li>
+              <li>
+                <span data-text="recording"></span> ·
+                <a
+                  href="https://freesound.org/people/squashy555/sounds/240100/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Sunny · squashy555 (Freesound)</a
+                >
+                ·
+                <a
+                  href="https://creativecommons.org/publicdomain/zero/1.0/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >CC0</a
+                >
+              </li>
+            </ul>
+            <a href="https://github.com/danialmazan/rufillo-3d">GitHub ↗</a>
+          </section>
+        </div>
       </dialog>
     </main>
     <!-- Cloudflare Web Analytics -->
